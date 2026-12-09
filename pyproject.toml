@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "line-loss-analyzer"
+version = "0.1.0"
+description = "Packaging-line OEE in DuckDB SQL as a closed loss tree with one cause for every second."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "line-loss-analyzer contributors" }]
+keywords = ["oee", "duckdb", "sql", "manufacturing", "time-series"]
+dependencies = [
+  "duckdb>=1.1",
+  "numpy>=2.5.5,<2.6",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+  "sqlglot>=25",
+]
+
+[project.scripts]
+line-loss-analyzer = "line_loss_analyzer.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/line_loss_analyzer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
